@@ -43,7 +43,7 @@ function whichAge() {
   return [
     words.includes("9U"),
     words.includes("10U"),
-    words.includes("11U") || words.includes("12U") || words.includes("14U"),
+    words.includes("11U") || words.includes("12U") || words.includes("14U") || words.includes("16U") || words.includes("18U")
   ];
 }
 
@@ -53,13 +53,15 @@ function whichAge() {
 
   const [isu9, isu10, isCombined] = whichAge();
 
+  console.log(isu9, isu10, isCombined);
+
   if (!isu9 && !isu10 && !isCombined) return;
 
-  const dataurl = isu9
-    ? "https://ltascrape.blob.core.windows.net/files/u9.csv?sp=r&st=2023-09-19T07:21:48Z&se=2025-09-01T15:21:48Z&spr=https&sv=2022-11-02&sr=b&sig=z3nG7dlwk2upIbaIe1TxpHeP86tIFiSxA2jcHz%2BcU%2F8%3D"
-    : isu10
-    ? "https://ltascrape.blob.core.windows.net/files/u10.csv?sp=r&st=2023-09-19T07:23:24Z&se=2025-05-01T15:23:24Z&spr=https&sv=2022-11-02&sr=b&sig=BlG9ggI3GcIix8VvJOcekMORU%2FWZd8X50ZjbPieBAC4%3D"
-    : "https://ltascrape.blob.core.windows.net/files/combined.csv?sp=r&st=2023-12-18T20:34:33Z&se=2026-09-01T03:34:33Z&spr=https&sv=2022-11-02&sr=b&sig=jz2qDF7yKg0QXRdqVVoBxpLwpbjnOntoiPFnHfLORWw%3D";
+  const containerUrl = "https://ltascrape.blob.core.windows.net/files";
+  // Container-scoped read-only SAS, expires 2029-12-01
+  const sas = "?sp=r&st=2026-11-09T23:05:54Z&se=2029-12-01T07:20:54Z&spr=https&sv=2026-02-06&sr=c&sig=L8Fbvrx0XIEDyjiyxvS2qio1kXOGkh2oYHKLltiwwc0%3D";
+
+  const dataurl = `${containerUrl}/${isu9 ? "u9" : isu10 ? "u10" : "combined"}.csv${sas}`;
 
   const players = await fetchData(dataurl);
 
